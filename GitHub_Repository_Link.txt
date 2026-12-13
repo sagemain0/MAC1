@@ -1,12 +1,1 @@
-GitHub repository link: NOT PUBLISHED YET
-
-No repository URL is provided because the project could not be pushed to GitHub from the
-environment that generated these files (no GitHub account was linked to the session).
-A made-up URL was deliberately NOT inserted.
-
-BEFORE SUBMITTING (group action required):
-1. Create a public repository on GitHub (suggested name: BSCS-GROUP12-Philippine-House-Price-Prediction).
-2. Upload the contents of this folder (the .xlsx, .ipynb, .ows, .pdf, README, generate_synthetic_dataset.py,
-   and the figures/ and results/ folders).
-3. Replace this line with the real URL, for example:
-   https://github.com/<your-username>/<your-repository>
+https://github.com/sagemain0/MAC1
