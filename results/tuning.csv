@@ -1,0 +1,4 @@
+Model,Best CV RMSE,Best parameters
+Ridge,1329667.7619418993,"{""alpha"": 0.01}"
+Random Forest,2487136.190522401,"{""n_estimators"": 100, ""min_samples_leaf"": 1, ""max_features"": 1.0, ""max_depth"": 12}"
+Gradient Boosting,1514287.4459618288,"{""subsample"": 0.7, ""n_estimators"": 200, ""min_samples_leaf"": 3, ""max_depth"": 2, ""learning_rate"": 0.2}"

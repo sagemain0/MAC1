@@ -1,0 +1,276 @@
+{
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.0.5",
+  "seed": 42,
+  "raw_rows": 2020,
+  "raw_cols": 19,
+  "cleaning_log": {
+    "raw_rows": 2020,
+    "after_duplicate_removal": 2000,
+    "locations_fixed": 40,
+    "implausible_removed": 8,
+    "clean_rows": 1992,
+    "missing_cells_remaining": 305
+  },
+  "price_stats": {
+    "count": 1992.0,
+    "mean": 7385753.012048192,
+    "std": 5878600.734436562,
+    "min": 560000.0,
+    "25%": 3667500.0,
+    "50%": 5705000.0,
+    "75%": 9080000.0,
+    "max": 69090000.0
+  },
+  "skew_raw": 3.0209221703438494,
+  "skew_log": 0.252030417609765,
+  "loc_median_low": {
+    "Tarlac City": 2900000.0,
+    "Tacloban City": 3395000.0,
+    "Batangas City": 3580000.0
+  },
+  "loc_median_high": {
+    "Manila": 9200000.0,
+    "Taguig City": 11615000.0,
+    "Makati City": 12530000.0
+  },
+  "spearman_with_price": {
+    "Floor_Area_sqm": 0.549,
+    "Lot_Area_sqm": 0.454,
+    "Bedrooms": 0.521,
+    "Bathrooms": 0.471,
+    "Floors": 0.086,
+    "Parking_Slots": 0.17,
+    "Age_Years": -0.187,
+    "Dist_to_CBD_km": 0.068,
+    "Dist_to_Transit_km": 0.022
+  },
+  "n_train": 1593,
+  "n_test": 399,
+  "n_features_raw": 25,
+  "n_model_columns": 74,
+  "cv_baseline": [
+    {
+      "Model": "Mean baseline",
+      "CV RMSE": 5826490.691789779,
+      "CV RMSE SD": 748773.2340083054,
+      "CV MAE": 3677871.714655326,
+      "CV R2": -0.07000666876868063
+    },
+    {
+      "Model": "Linear Regression",
+      "CV RMSE": 1329601.5293160568,
+      "CV RMSE SD": 71086.20696198996,
+      "CV MAE": 848076.2782982914,
+      "CV R2": 0.9419141336145701
+    },
+    {
+      "Model": "Ridge (alpha=1)",
+      "CV RMSE": 1337158.0973849795,
+      "CV RMSE SD": 73219.11504715816,
+      "CV MAE": 849437.6135740146,
+      "CV R2": 0.941263289468643
+    },
+    {
+      "Model": "Random Forest (default)",
+      "CV RMSE": 2488859.962760987,
+      "CV RMSE SD": 311666.06423232745,
+      "CV MAE": 1465894.2075417214,
+      "CV R2": 0.8044407158459341
+    },
+    {
+      "Model": "Gradient Boosting (default)",
+      "CV RMSE": 1859736.8422573518,
+      "CV RMSE SD": 161011.22946237886,
+      "CV MAE": 1129882.7834538557,
+      "CV R2": 0.8891718890361033
+    }
+  ],
+  "tuning": [
+    {
+      "Model": "Ridge",
+      "Best CV RMSE": 1329667.7619418993,
+      "Best parameters": "{\"alpha\": 0.01}"
+    },
+    {
+      "Model": "Random Forest",
+      "Best CV RMSE": 2487136.190522401,
+      "Best parameters": "{\"n_estimators\": 100, \"min_samples_leaf\": 1, \"max_features\": 1.0, \"max_depth\": 12}"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Best CV RMSE": 1514287.4459618288,
+      "Best parameters": "{\"subsample\": 0.7, \"n_estimators\": 200, \"min_samples_leaf\": 3, \"max_depth\": 2, \"learning_rate\": 0.2}"
+    }
+  ],
+  "test_metrics": [
+    {
+      "Model": "Mean baseline",
+      "RMSE": 6850529.85498297,
+      "MAE": 3872166.061711412,
+      "R2": -0.07984249368333929,
+      "MedAPE_%": 41.52980886035079
+    },
+    {
+      "Model": "Linear Regression",
+      "RMSE": 1682736.8487084901,
+      "MAE": 886210.387163415,
+      "R2": 0.9348454878790476,
+      "MedAPE_%": 9.213358244306038
+    },
+    {
+      "Model": "Ridge",
+      "RMSE": 1682668.5889423415,
+      "MAE": 886215.9241657942,
+      "R2": 0.934850773722238,
+      "MedAPE_%": 9.211010055332983
+    },
+    {
+      "Model": "Random Forest",
+      "RMSE": 2725750.7738657407,
+      "MAE": 1467361.2880978892,
+      "R2": 0.8290439892081701,
+      "MedAPE_%": 14.795855433926219
+    },
+    {
+      "Model": "Gradient Boosting",
+      "RMSE": 1952455.362363813,
+      "MAE": 1073210.3616501598,
+      "R2": 0.9122849097816549,
+      "MedAPE_%": 12.0762878587869
+    }
+  ],
+  "best_model": "Linear Regression",
+  "selection_cv_rmse": {
+    "Linear Regression": 1329601.5293160568,
+    "Ridge": 1329667.7619418993,
+    "Random Forest": 2487136.190522401,
+    "Gradient Boosting": 1514287.4459618288
+  },
+  "best_model_bootstrap_ci": {
+    "RMSE": [
+      1202004.9419985686,
+      2322371.569892307
+    ],
+    "MAE": [
+      764877.1754235831,
+      1057325.7113249414
+    ],
+    "R2": [
+      0.9168000664715164,
+      0.9547108668704547
+    ]
+  },
+  "error_by_type": [
+    {
+      "Property_Type": "Condominium",
+      "n": 135,
+      "MAE": 629714.7214500572,
+      "MedAPE_pct": 9.206498851288767
+    },
+    {
+      "Property_Type": "Duplex",
+      "n": 37,
+      "MAE": 617218.7931148446,
+      "MedAPE_pct": 7.513577773366284
+    },
+    {
+      "Property_Type": "House and Lot",
+      "n": 149,
+      "MAE": 1392283.3829212168,
+      "MedAPE_pct": 10.209970279282452
+    },
+    {
+      "Property_Type": "Townhouse",
+      "n": 78,
+      "MAE": 491014.5856658244,
+      "MedAPE_pct": 8.627092765137782
+    }
+  ],
+  "perm_importance_top": [
+    {
+      "feature": "Log_Floor_Area",
+      "rmse_increase": 7568825.583322545
+    },
+    {
+      "feature": "Is_Condo",
+      "rmse_increase": 4244467.694448581
+    },
+    {
+      "feature": "Lot_to_Floor_Ratio",
+      "rmse_increase": 3074848.542390502
+    },
+    {
+      "feature": "Location",
+      "rmse_increase": 2242308.442967222
+    },
+    {
+      "feature": "Is_Metro_Core",
+      "rmse_increase": 1617734.4938422844
+    },
+    {
+      "feature": "Condition",
+      "rmse_increase": 556840.5040069798
+    },
+    {
+      "feature": "Urbanization",
+      "rmse_increase": 430214.7290298313
+    },
+    {
+      "feature": "Log_Lot_Area",
+      "rmse_increase": 411147.7122947231
+    },
+    {
+      "feature": "Age_Years",
+      "rmse_increase": 359729.14449478744
+    },
+    {
+      "feature": "Property_Type",
+      "rmse_increase": 344993.75398730504
+    }
+  ],
+  "kmeans": {
+    "silhouette_by_k": {
+      "2": 0.3053497823842989,
+      "3": 0.20399237021911906,
+      "4": 0.18863049758477254,
+      "5": 0.1897630338308333,
+      "6": 0.19269798824015844,
+      "7": 0.17122180751176722,
+      "8": 0.1685436578579086
+    },
+    "k": 2,
+    "pca_var": [
+      0.4956330948896904,
+      0.13838929127422964
+    ]
+  },
+  "cluster_profile": [
+    {
+      "Cluster": 0,
+      "n": 1266,
+      "median_price": 4340000.0,
+      "floor_area": 64.0,
+      "lot_area": 50.18,
+      "bedrooms": 2.16,
+      "age": 11.67,
+      "dist_cbd": 6.7,
+      "top_type": "Condominium",
+      "top_type_share": 51.97,
+      "metro_core_share": 48.34
+    },
+    {
+      "Cluster": 1,
+      "n": 726,
+      "median_price": 9015000.0,
+      "floor_area": 149.29,
+      "lot_area": 231.08,
+      "bedrooms": 4.99,
+      "age": 10.82,
+      "dist_cbd": 6.94,
+      "top_type": "House and Lot",
+      "top_type_share": 67.49,
+      "metro_core_share": 55.23
+    }
+  ]
+}
